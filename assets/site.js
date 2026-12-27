@@ -2,7 +2,7 @@
 {
   document.documentElement.classList.add('js');
   const hd = document.querySelector('.hd');
-  const viaje = document.querySelector('.viaje'), solid = () => hd.classList.toggle('solid', scrollY > (viaje ? viaje.offsetHeight - innerHeight + 40 : 40) || !document.querySelector('.hero,.ap'));
+  const viaje = document.querySelector('.viaje'), solid = () => hd.classList.toggle('solid', scrollY > (viaje ? viaje.offsetHeight - viaje.firstElementChild.offsetHeight + 40 : 40) || !document.querySelector('.hero,.ap'));
   addEventListener('scroll', solid, { passive: true }); solid();
 
   // the logo draws itself when it comes into view, and again when pointed at in the header
@@ -172,7 +172,7 @@
   };
   document.querySelectorAll('.st').forEach(st => {
     pick(st.querySelector('.vid').dataset.id, false);
-    st.querySelectorAll('.pl button').forEach(b => b.addEventListener('click', () => { pick(b.dataset.v, true); if (tabs.length) lift(); }));
+    st.querySelectorAll('.pl button').forEach(b => b.addEventListener('click', () => { pick(b.dataset.v, true); if (tabs.length && getComputedStyle(st.querySelector('.scr')).position !== 'sticky') lift(); }));
   });
 
   // playlists: an endless carousel; the one in the middle is the one on the screen and in the list beside it
@@ -181,6 +181,7 @@
     const own = [...pt.children], n = own.length, one = pp.length === 1, li = ps.querySelector('.pl'), sets = Math.max(3, Math.ceil(7 / n));
     for (let c = 1; c < sets; c++) own.forEach(b => pt.append(b.cloneNode(true)));
     const ts = [...pt.children], M = ts.length;
+    ps.classList.toggle('uno', one);
     let k = 0;
     const place = first => {
       const cur = ((k % n) + n) % n;
@@ -227,7 +228,7 @@
   const tabs = [...document.querySelectorAll('.tabs a')];
   let tab = () => {};
   // bring the section right under the tabs, so it fits the screen whole
-  const lift = () => { const s = document.querySelector('.sec:not([hidden])'); scrollBy({ top: s.getBoundingClientRect().top - tabs[0].parentElement.offsetHeight - 45, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+  const lift = () => { const s = document.querySelector('.sec:not([hidden])'); scrollBy({ top: s.getBoundingClientRect().top - tabs[0].parentElement.offsetHeight - parseFloat(getComputedStyle(tabs[0].parentElement).top), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
   if (tabs.length) {
     const secs = tabs.map(t => document.querySelector(t.hash));
     tab = (id, move) => {
@@ -239,6 +240,7 @@
         else s.querySelectorAll('.sl:nth-child(-n+2) img,.igs iframe').forEach(x => { x.loading = 'eager'; }); // do not wait for a scroll
         if (s.hidden) s.querySelectorAll('.igs iframe[data-on]').forEach(f => { delete f.dataset.on; f.src = f.src; }); // a reel left playing
       });
+      const t = tabs[secs.findIndex(s => s.id === id)], fila = t.parentElement; fila.scrollTo({ left: t.offsetLeft - (fila.clientWidth - t.offsetWidth) / 2, behavior: move ? 'smooth' : 'instant' });
       if (move) lift();
       if (id === 'gira') dispatchEvent(new Event('gira'));
     };
@@ -430,8 +432,9 @@
     };
     const city = c => { const q = pts.find(q => q.p.dataset.c === c); mark(c); fly(free({ x: q.x, y: q.y, w: q.p.classList.contains('ed') ? 44 : 34 })); };
     pins.forEach(p => p.addEventListener('click', () => city(p.dataset.c)));
-    ls.querySelectorAll('.ct').forEach(b => b.addEventListener('click', () => city(b.dataset.c)));
-    ls.querySelectorAll('.ps').forEach(b => b.addEventListener('click', () => { mark(null); fly(fit(pts.filter(q => q.k === b.dataset.p), 30)); }));
+    const volver = () => { const t = map.getBoundingClientRect().top; if (innerWidth <= 860 && t < 0) scrollBy({ top: t - 120, behavior: calm ? 'auto' : 'smooth' }); }; // the list goes below the map
+    ls.querySelectorAll('.ct').forEach(b => b.addEventListener('click', () => { volver(); city(b.dataset.c); }));
+    ls.querySelectorAll('.ps').forEach(b => b.addEventListener('click', () => { volver(); mark(null); fly(fit(pts.filter(q => q.k === b.dataset.p), 30)); }));
     ls.querySelectorAll('.go').forEach(b => b.addEventListener('click', () => watch(b.dataset.go)));
     map.querySelectorAll('.zm button').forEach(b => b.addEventListener('click', () => {
       const z = b.dataset.z;
@@ -447,6 +450,23 @@
       const s = v.w / map.clientWidth;
       v.x = Math.min(1000, Math.max(0, d[2] - (e.clientX - d[0]) * s)); v.y = d[3] - (e.clientY - d[1]) * s; clamp(v); draw();
     });
+    // two fingers: zoom around the point between them
+    const dedos = new Map(); let pz = null;
+    const medio = () => { const [a, c] = [...dedos.values()], b = map.getBoundingClientRect(); return { l: Math.hypot(a[0] - c[0], a[1] - c[1]) || 1, qx: (a[0] + c[0]) / 2 - b.left - map.clientWidth / 2, qy: (a[1] + c[1]) / 2 - b.top - map.clientHeight / 2 }; };
+    map.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'touch') return;
+      dedos.set(e.pointerId, [e.clientX, e.clientY]); if (dedos.size !== 2 || !v) return;
+      hide(); d = null; cancelAnimationFrame(anim); anim = 0; goal = null;
+      const m = medio(), s = v.w / map.clientWidth; pz = { l: m.l, w: v.w, x: v.x + m.qx * s, y: v.y + m.qy * s };
+    });
+    map.addEventListener('pointermove', e => {
+      if (!dedos.has(e.pointerId)) return;
+      dedos.set(e.pointerId, [e.clientX, e.clientY]); if (!pz || dedos.size !== 2) return;
+      const m = medio(), w = Math.min(worldW(), Math.max(26, pz.w * pz.l / m.l)), s = w / map.clientWidth;
+      v = clamp({ x: Math.min(1000, Math.max(0, pz.x - m.qx * s)), y: pz.y - m.qy * s, w }); draw(); read();
+    });
+    const alzar = e => { dedos.delete(e.pointerId); if (pz && dedos.size < 2) { pz = null; labels(); } };
+    addEventListener('pointerup', alzar); addEventListener('pointercancel', alzar);
     map.addEventListener('mousedown', e => { if (e.button === 1) e.preventDefault(); });   // middle button drags too, instead of the browser's autoscroll
     // wheel: zoom towards the pointer; fully zoomed out, a new turn of the wheel scrolls the page again
     let turned = 0;

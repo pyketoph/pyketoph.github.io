@@ -62,15 +62,15 @@ sup{font:500 .32em/1 var(--mono);letter-spacing:.04em;vertical-align:top;margin-
 
 /* ---------- hero / cover */
 .hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:var(--bg)}
-.viaje{height:230vh;height:230svh}.viaje .hero{position:sticky;top:0;background:#000}
+.viaje{height:230vh;height:calc(130svh + 100lvh);background:#000}.viaje .hero{position:sticky;top:0;height:100vh;height:100lvh;min-height:0;background:#000}
 .hero video,.hero .licuado{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.hero .logo{opacity:0}
 .hero .sombra{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 66% 44% at 50% 50%,rgba(0,0,0,.86),rgba(0,0,0,.5) 55%,transparent)}
 .hero::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:130px;background:linear-gradient(rgba(0,0,0,.8),transparent);pointer-events:none}
-.hero .ini{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--gut);pointer-events:none;animation:ini 1.4s ease both .3s}
+.hero .ini{position:absolute;inset:0 0 auto;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--gut);pointer-events:none;animation:ini 1.4s ease both .3s}
 @keyframes ini{from{opacity:0}}
 .hero h1{display:flex;align-items:flex-start;margin:0 0 clamp(18px,2vw,30px);font-size:var(--s5);line-height:.84}.hero h1 .lg{height:.64em}.hero h1 sup{position:absolute;margin-left:0;font-size:.13em;top:0;left:calc(100% + .5em)}.hero h1{position:relative}
 .hero .ini p{margin:0;font:500 var(--s0)/1.9 var(--mono);letter-spacing:.14em;text-transform:uppercase}.hero .ini p b{color:var(--rojo);font-weight:500}
-.hero .fin{position:absolute;left:0;right:0;bottom:clamp(40px,9vh,96px);text-align:center;opacity:0;transform:translateY(16px);pointer-events:none;visibility:hidden;transition:opacity .6s,transform .6s,visibility 0s .6s}
+.hero .fin{position:absolute;left:0;right:0;bottom:calc(100lvh - 100svh + clamp(40px,9svh,96px));text-align:center;opacity:0;transform:translateY(16px);pointer-events:none;visibility:hidden;transition:opacity .6s,transform .6s,visibility 0s .6s}
 .hero .fin.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition-delay:0s}
 .viaje.quieto{height:auto}.viaje.quieto .logo{display:none}.viaje.quieto .fin{opacity:1;transform:none;pointer-events:auto;visibility:visible}
 @media (prefers-reduced-motion:reduce){.viaje{height:auto}.hero .ini,.hero .entrar svg{animation:none}}
@@ -231,7 +231,7 @@ section.band{padding:clamp(56px,6vw,96px) 0 0}
 @media (max-width:860px){.pj{grid-template-columns:1fr}}
 .sec{padding-top:18px;scroll-margin-top:110px}
 .sec[hidden]{display:none}
-.tabs{position:sticky;top:45px;z-index:10;display:flex;gap:clamp(20px,2.6vw,44px);background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{position:sticky;top:var(--hd,45px);z-index:10;display:flex;gap:clamp(20px,2.6vw,44px);background:var(--bg);border-bottom:1px solid var(--line)}
 .tabs a{font:700 clamp(15px,1.25vw,20px)/1 var(--wide);font-stretch:112%;text-decoration:none;color:var(--mute);padding:17px 0 15px;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .25s}
 .tabs a:hover{color:var(--ink)}
 .tabs a[aria-current]{color:var(--ink);border-color:var(--rojo)}
@@ -480,3 +480,96 @@ img[data-l]{opacity:0}
 .ft .row{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font:500 var(--s0)/1.7 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .ft p{margin:0;display:flex;gap:6px 24px;flex-wrap:wrap}.ft a{text-decoration:none}.ft a:hover{color:var(--rojo)}
 main:not(:has(.fin2))+.ft{margin-top:clamp(60px,6vw,100px)}
+
+/* ---------- phone */
+@media (max-width:760px){
+  :root{--hd:67px}
+  html{scroll-padding-top:84px}
+  /* menu: the bar's blur would trap the full-screen panel inside it */
+  .hd.open{background:none;backdrop-filter:none;border-color:transparent}
+  .hd nav{visibility:hidden;transition:opacity .3s,visibility 0s .3s}.hd.open nav{visibility:visible;transition-delay:0s}
+  .hd .mark{padding:8px 0}.hd .mark svg{height:26px}
+  .hero h1{font-size:16.6vw}.hero .ini p{letter-spacing:.09em}
+  .hero .entrar{width:68px;margin-top:34px}
+  .mani>.wrap>p{font-size:clamp(27px,8vw,36px)}
+
+  /* Top 3 */
+  .fp .tx,.f1 .tx{padding:24px var(--gut)}
+  .fp,.f1{min-height:min(74svh,600px)}
+  .fp .no,.fp:not(.f1) .no{top:20px;right:var(--gut);bottom:auto;font-size:54px}
+  .fp h3{font-size:clamp(28px,8.4vw,40px)}.f1 h3{font-size:21vw}
+  .f3>img{height:58%}
+
+  /* projects: the first of each part at full width, the rest in pairs with only what matters */
+  .flt{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--gut)) 14px;padding:2px var(--gut)}.flt::-webkit-scrollbar{display:none}
+  .flt button{flex:none;min-height:44px}
+  .dv h3{font-size:clamp(26px,9.4vw,60px);margin-bottom:24px}
+  .idx .grid{gap:30px 14px}.grid a{align-content:start}
+  .idx .grid li:first-child,.idx .grid li:last-child:nth-child(even){grid-column:1/-1}
+  .idx .grid li:first-child .t,.idx .grid li:last-child:nth-child(even) .t{font-size:clamp(21px,6.2vw,30px)}
+  .grid .t{font-size:clamp(14px,4vw,20px);overflow-wrap:anywhere}
+  .grid .ft2{margin-top:4px}
+  .idx .grid li:not(:first-child):not(:last-child:nth-child(even)) :is(.rl i:not(.on),.ft2 .m){display:none}
+  .idx .grid li:not(:first-child):not(:last-child:nth-child(even)) .rl{white-space:normal;gap:0 8px}
+  .idx .grid li:not(:first-child):not(:last-child:nth-child(even)) .rl i{padding:0;border:0;margin:0;background:none;color:#bdb8ac;font-size:10px;line-height:1.6}
+  .hub .grid .t{font-size:clamp(21px,6.2vw,30px)}
+
+  /* project pages: the tabs slide sideways and the video stays in sight while one picks from the list */
+  .ap h1 span:first-child{font-size:clamp(46px,15vw,84px)}.ap h1 span{font-size:clamp(25px,7.4vw,42px)}.ap h1.lg span:first-child{font-size:clamp(36px,11.4vw,64px)}
+  .apr{align-items:flex-start;gap:14px}.apr b{white-space:nowrap;line-height:26px}
+  .tabs{gap:24px;margin:0 calc(-1*var(--gut));padding:0 var(--gut);overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+  .tabs a{flex:none;margin-bottom:0;white-space:nowrap;padding:16px 0 14px}
+  .pj h1{font-size:clamp(28px,8.4vw,44px)}
+  .info div{grid-template-columns:92px minmax(0,1fr)}
+  .vid .play i{width:60px;height:60px;margin:-30px 0 0 -30px}.vid .play i::after{left:24px;top:19px;border-left-width:16px;border-top-width:10.5px;border-bottom-width:10.5px}
+
+  /* series */
+  .pls{--b:152px;padding-top:92px}
+  .plh{padding:0 0 16px}.plh h1{font-size:clamp(26px,8.8vw,48px)}
+  .pls.uno .pbar{display:none}
+  .pls .pl{padding:8px;background:none;padding-inline:0}
+  .pls .pl button{grid-template-columns:132px minmax(0,1fr);gap:13px;padding:7px}.pls .pl img{aspect-ratio:16/9}
+  .pls .info div{display:grid;padding:11px 0}.pls .info dt{margin:0}
+  .pls .rl{flex-direction:row;flex-wrap:wrap}
+  .pbar{margin:0 calc(-1*var(--gut));padding:0 10px;gap:6px}.pa{width:44px;height:44px}
+  .pt button{width:46cqw;transform:translate(calc(-50% + var(--d,0)*54cqw),-50%)}
+  .pt b{max-width:46cqw;font-size:12px}
+
+  /* map */
+  .map{height:58svh}
+  .ls ul li,.ls .e div{align-items:center;border-bottom:1px solid #1b1b1b}.ls .ct,.ls .go{padding:9px 0}.ls .ps{padding:9px 0}.ls{border:0}
+  .zm button{min-height:44px;min-width:46px}
+
+  /* photo viewer: the arrows go below, off the photo */
+  .lb img{max-width:100vw;max-height:calc(100svh - 150px)}
+  .lb .pv2,.lb .nx{top:auto;bottom:14px;transform:none;width:64px;height:52px}.lb .pv2{left:var(--gut)}.lb .nx{right:var(--gut)}.lb .n{bottom:34px;font-size:12px}
+  .lb .x{top:8px;right:8px}
+
+  .ab .ph h2{font-size:16.4vw}
+  .fin2 h2{font-size:clamp(28px,9.4vw,60px)}
+  .fin2 .cierre{height:min(62svh,128vw)}
+  .bts{flex-direction:column;gap:12px}.bts .pill{justify-content:center;padding:0 12px;font-size:min(15px,3.3vw)}
+  .ft a{display:inline-block;padding:8px 0}
+}
+/* one column and an upright screen: the player stays put above its list */
+@media (max-width:900px) and (orientation:portrait){
+  .sec .st:not(.one){display:block}.sec .st:not(.one) .pl{margin-top:8px}
+  .sec .st:not(.one)>.scr{position:sticky;top:calc(var(--hd,45px) + 48px);z-index:5;background:var(--bg);padding-bottom:8px}
+  .sec.solo .st:not(.one)>.scr{top:var(--hd,45px)}
+}
+@media (max-width:1000px) and (orientation:portrait){
+  .pls{display:flex;flex-direction:column}.pls>.pbar{order:1}.pls .pl{order:2;height:auto;min-height:0}.pls>.info{order:3}
+  .pls .scr{position:sticky;top:var(--hd,60px);z-index:5;background:var(--bg)}.pls .pbar{height:var(--b);flex:none}
+}
+/* a phone lying down: nothing taller than the screen */
+@media (max-height:480px) and (orientation:landscape){
+  .hero h1{font-size:84px;margin-bottom:12px}.hero .entrar{width:52px;margin-top:16px}.hero .ini p{line-height:1.5}
+  .scr,.vids:not(.v916){max-width:calc((100svh - 84px)*16/9)}
+  .ap{height:auto;min-height:100svh;padding-top:90px}.fp,.f1{min-height:100svh}
+}
+/* fingers do not hover: nothing stays lit after a tap */
+@media (hover:none){
+  .hero .entrar:hover{background:var(--ink);color:#0a0a0a;transform:none}
+  .fp:hover h3 a,.grid a:hover .t,.nxp:hover b{color:inherit}.fp:hover .no{color:transparent}
+  .fp:hover>img,.fp:hover>video,.grid a:hover .im img,.gal button:hover img,.nxp:hover img{transform:none}
+}

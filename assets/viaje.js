@@ -4,8 +4,13 @@
   if (!box) return;
   const $ = s => box.querySelector(s), tunel = $('.tunel'), viaje = $('.logo'), ini = $('.ini'), sombra = $('.sombra'), fin = $('.fin');
   const calma = matchMedia('(prefers-reduced-motion:reduce)').matches, cierre = document.querySelector('.cierre');
+  // tall screens have their own videos, drawn for them: the whole logo fits across
+  const alta = matchMedia('(max-aspect-ratio:3/4)'), de = (el, que) => el.dataset[alta.matches ? que + 'V' : que];
+  const girar = () => { tunel.poster = de(tunel, 'poster'); tunel.src = de(tunel, 'src'); };
+  girar();
   // the trip is fetched whole, once: that way it can be scrubbed on any server, and the end of the page reuses it
-  const traer = fetch(viaje.dataset.src).then(r => r.ok ? r.blob() : Promise.reject()).then(b => URL.createObjectURL(b)).catch(() => viaje.dataset.src);
+  const bajar = f => fetch(f).then(r => r.ok ? r.blob() : Promise.reject()).then(b => URL.createObjectURL(b)).catch(() => f);
+  const traidos = {}, pedir = () => { const f = de(viaje, 'src'); return traidos[f] ||= bajar(f); }, traer = pedir();
 
   // end of the page: the spirals write the logo when it comes into view, it stays a while and starts over
   if (cierre) traer.then(src => {
@@ -24,8 +29,13 @@
   let x = 0, vivo = true, raf = 0, antes = 0;
 
   tunel.play().catch(() => {});
-  traer.then(src => { viaje.src = src; });
-  const meta = () => lim((scrollY - box.offsetTop) / (box.offsetHeight - innerHeight));
+  // phones only show the frames of a video that has already played: one blink, muted and unseen, wakes it up
+  const cebar = () => viaje.play().then(() => viaje.pause()).catch(() => addEventListener('touchend', cebar, { once: true, passive: true }));
+  const cargar = src => { viaje.src = src; if (matchMedia('(pointer:coarse)').matches) cebar(); };
+  traer.then(cargar);
+  alta.addEventListener('change', () => { girar(); pedir().then(cargar); }); // the phone was turned
+  const largo = () => box.offsetHeight - tunel.parentElement.offsetHeight; // the bars of a phone come and go without moving it
+  const meta = () => lim((scrollY - box.offsetTop) / largo());
   x = meta();
 
   // the button makes the whole trip by itself, as if one were scrolling; any gesture gives the control back
@@ -43,7 +53,7 @@
   $('.entrar').addEventListener('click', ev => {
     if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
     ev.preventDefault(); ev.stopPropagation(); soltar();
-    ir(() => box.offsetTop + box.offsetHeight - innerHeight, 6000, parejo, () => { // the logo stays a moment, then the line that opens the page
+    ir(() => box.offsetTop + largo(), 6000, parejo, () => { // the logo stays a moment, then the line that opens the page
       const t0 = performance.now();
       guia = requestAnimationFrame(function quieto() { if (performance.now() - t0 < 1100) guia = requestAnimationFrame(quieto); else ir(() => document.getElementById('inicio').getBoundingClientRect().top + scrollY - 20, 1300, suave); });
     });

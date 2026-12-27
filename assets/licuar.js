@@ -80,9 +80,12 @@ precision mediump float; in vec2 u; uniform sampler2D t; out vec4 c; void main()
   };
   const arrancar = () => { if (!raf && ala) { antes = performance.now(); raf = requestAnimationFrame(cuadro); } };
   let listo = false, fuera = false;
+  // everything is ready and already drawing before the cursor moves: the first movement costs nothing
+  const preparar = () => { if (listo) return; listo = true; medir(); addEventListener('resize', () => { medir(); visto = -1; }); video.addEventListener('loadedmetadata', medir); arrancar(); };
+  if (video.readyState > 1) preparar(); else video.addEventListener('loadeddata', preparar, { once: true });
   hero.addEventListener('pointermove', ev => {
     if (ev.pointerType === 'touch') return;
-    if (!listo) { listo = true; medir(); addEventListener('resize', () => { medir(); visto = -1; }); video.addEventListener('loadedmetadata', medir); arrancar(); }
+    if (!listo) preparar();
     const b = (lienzo.isConnected ? lienzo : video).getBoundingClientRect(), x = (ev.clientX - b.left) / b.width * prop, y = (ev.clientY - b.top) / b.height;
     if (ux === null || fuera) { ux = x; uy = y; fuera = false; }
     px = x; py = y;
