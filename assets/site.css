@@ -319,7 +319,7 @@ img[data-l]{opacity:0}
 @media (min-width:900px){.sec>.v916:not(:has(>:nth-child(4))){grid-template-columns:repeat(auto-fit,min(calc(76svh*9/16),30%))}}
 .vid{margin:0}
 /* playlists: video, the current list standing tall on its right, carousel of playlists at the foot */
-.pls{--b:clamp(136px,19svh,186px);--h:clamp(300px,min(calc(100svh - var(--b) - 262px),35vw),800px);display:grid;grid-template:"t t l" auto "i v l" var(--h) "b b b" var(--b)/minmax(0,1fr) calc(var(--h)*16/9) minmax(0,clamp(236px,19.5vw,330px));padding:clamp(86px,11svh,104px) 0 clamp(24px,3vw,44px)}
+.pls{--b:clamp(136px,19svh,186px);--l:clamp(236px,19.5vw,330px);--h:clamp(290px,min(calc(100svh - var(--b) - 262px),35vw,calc((100vw - 2*var(--gut) - var(--l) - 190px)*9/16)),800px);display:grid;grid-template:"t t l" auto "i v l" var(--h) "b b b" var(--b)/minmax(0,1fr) calc(var(--h)*16/9) minmax(0,var(--l));padding:clamp(86px,11svh,104px) 0 clamp(24px,3vw,44px)}
 .plh{grid-area:t;padding:0 24px 16px 0}
 .plh h1{font-size:clamp(32px,3.7vw,64px);margin-top:6px}
 .plh .ds{font:500 var(--s1)/1.45 var(--wide);color:#c8c3b8;margin:8px 0 0}
@@ -333,6 +333,7 @@ img[data-l]{opacity:0}
 .pls .info div{display:block;padding:12px 0;border-bottom:0;border-top:1px solid var(--line)}
 .pls .info dt{margin-bottom:4px}
 .pls .rl{display:inline-flex;flex-wrap:nowrap;flex-direction:column;align-items:stretch}
+@media (min-width:1001px) and (max-width:1340px),(min-width:1001px) and (max-height:800px){.pls .info div{padding:7px 0}.pls .info dt{margin-bottom:1px}.pls .info dd{line-height:1.35}.pls .rl i{padding:5px 9px}}
 .pbar{grid-area:b;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(8px,1.4vw,24px);background:#1b1a17;padding:0 clamp(12px,1.6vw,26px)}
 .pt{position:relative;height:100%;overflow:hidden;container-type:inline-size;touch-action:pan-y;user-select:none}
 .pt button{position:absolute;left:50%;top:50%;width:min(24cqw,calc((var(--b) - 66px)*16/9));padding:0;border:0;background:none;color:var(--mute);text-align:left;cursor:pointer;transform:translate(calc(-50% + var(--d,0)*33.333cqw),-50%);transition:transform .55s cubic-bezier(.2,.7,.2,1),color .25s,opacity .4s}
