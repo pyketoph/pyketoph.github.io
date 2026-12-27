@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pyketoph.github.io/sitemap.xml
