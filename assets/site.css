@@ -386,8 +386,8 @@ img[data-l]{opacity:0}
 
 /* about */
 .ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618fr);gap:clamp(30px,6vw,110px);align-items:start}
-.ab .yo{margin:0;position:sticky;top:100px;padding-top:28px}
-.ab .yo img{width:100%}
+.ab .yo{margin:0;mix-blend-mode:screen;position:sticky;top:100px;padding-top:28px}
+.ab .obra{display:block;width:100%;height:auto}
 .band .ph{padding-top:0}.ab .ph{padding-bottom:24px}
 .ab .ph h2{font-size:var(--s5);line-height:.84}
 @media (min-width:861px){.ab .ph h2{font-size:min(8.6vw,146px)}}
@@ -498,7 +498,12 @@ main:not(:has(.fin2))+.ft{margin-top:clamp(60px,6vw,100px)}
   .fp,.f1{min-height:min(74svh,600px)}
   .fp .no,.fp:not(.f1) .no{top:20px;right:var(--gut);bottom:auto;font-size:54px}
   .fp h3{font-size:clamp(28px,8.4vw,40px)}.f1 h3{font-size:21vw}
-  .f3>img{height:58%}
+  /* AFA: the three faces whole, melting into the panel, and the number down by the roles */
+  .fp.f3{min-height:0;display:block}
+  .f3>img{position:relative;display:block;height:auto;aspect-ratio:2.1;object-position:0 0;-webkit-mask:linear-gradient(#000 55%,transparent 91%);mask:linear-gradient(#000 55%,transparent 91%)}
+  .f3::before{display:none}
+  .fp.f3 .tx{padding-top:6px;padding-bottom:34px}
+  .fp.f3 .no{top:auto;bottom:34px}
 
   /* projects: the first of each part at full width, the rest in pairs with only what matters */
   .flt{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--gut)) 14px;padding:2px var(--gut)}.flt::-webkit-scrollbar{display:none}

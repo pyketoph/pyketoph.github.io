@@ -54,6 +54,19 @@
     new IntersectionObserver(([en]) => { en.isIntersecting ? film.play().catch(() => {}) : film.pause(); }).observe(film);
   }
 
+  // how the logo is built: it starts from the empty grid when it comes into view; if the phone refuses to play it, the finished logo
+  const obra = document.querySelector('.obra');
+  if (obra) {
+    const fija = () => { obra.poster = obra.dataset.poster; };
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) fija();
+    else {
+      let ve = false;
+      const andar = () => { if (ve && obra.paused) obra.play().catch(x => { if (x.name === 'NotAllowedError') fija(); }); };
+      new IntersectionObserver(([en]) => { ve = en.isIntersecting; ve ? andar() : obra.pause(); }, { threshold: .3 }).observe(obra);
+      addEventListener('touchend', andar, { passive: true }); // saving battery, iPhones only play after a touch
+    }
+  }
+
   // fade images in once loaded
   document.querySelectorAll('img[data-l]').forEach(i => {
     const done = () => i.removeAttribute('data-l');
